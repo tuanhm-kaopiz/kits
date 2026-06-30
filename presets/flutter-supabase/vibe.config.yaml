@@ -1,0 +1,27 @@
+# Preset: flutter-supabase
+# Merged into project by: ./install.sh --preset flutter-supabase
+
+artifacts_dir: docs/vibe
+language: vi
+preset: flutter-supabase
+
+commands:
+  test: flutter test
+  lint: dart analyze
+  typecheck: dart analyze
+
+stack:
+  frontend: Flutter
+  backend: Supabase
+  database: PostgreSQL
+
+gate_mode: strict
+quick_change_loc_threshold: 10
+
+# Docs the architecture phase should read
+context_files:
+  - docs/project-overview.md
+
+# Skills activated with this preset
+skills:
+  - flutter-mvvm

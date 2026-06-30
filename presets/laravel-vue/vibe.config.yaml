@@ -1,0 +1,47 @@
+# Preset: laravel-vue — Laravel + Vue 3 + Tailwind + Docker (monolith)
+
+artifacts_dir: docs/vibe
+language: vi
+preset: laravel-vue
+
+# Chỉnh tên service trong docker-compose.yml của bạn (mặc định: app, node)
+docker:
+  php_service: app
+  node_service: node
+
+commands:
+  # Backend (trong container PHP — đổi "app" nếu service khác)
+  test: docker compose exec -T app php artisan test
+  lint: docker compose exec -T app ./vendor/bin/pint --test
+  typecheck: docker compose exec -T app php artisan about
+
+  # Frontend (Vue 3 + Vite — chạy trên host hoặc container node)
+  fe_build: npm run build
+  fe_lint: npm run lint
+  fe_test: npm run test --if-present
+
+stack:
+  frontend: Vue 3
+  css: Tailwind CSS
+  bundler: Vite
+  backend: Laravel
+  database: PostgreSQL
+  runtime: Docker
+
+gate_mode: strict
+quick_change_loc_threshold: 10
+
+context_files:
+  - README.md
+  - docker-compose.yml
+  - vite.config.js
+  - vite.config.ts
+
+skills:
+  - laravel-fullstack
+  - vue-inertia
+  # External (vendored via scripts/vendor-external-skills.sh)
+  - frontend-design      # anthropics/skills
+  - laravel-specialist   # jeffallan/claude-skills
+  - vue                  # onmax/nuxt-skills
+  - docker-expert        # sickn33/antigravity-awesome-skills

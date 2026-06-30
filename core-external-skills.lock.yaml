@@ -1,0 +1,11 @@
+# Vendored core skills (shipped with every install via .cursor/skills/)
+version: 1
+
+skills:
+  - name: find-skills
+    repo: https://github.com/vercel-labs/skills.git
+    path: skills/find-skills
+
+  - name: frontend-design
+    repo: https://github.com/anthropics/skills.git
+    path: skills/frontend-design

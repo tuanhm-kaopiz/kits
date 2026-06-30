@@ -1,0 +1,35 @@
+---
+description: Next.js App Router patterns — server components, actions, colocation
+globs: "{app,src}/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Next.js Patterns (preset: nextjs)
+
+## Structure
+
+```
+app/                    # App Router
+  (routes)/page.tsx
+  api/                  # Route handlers
+src/
+  components/           # shared UI
+  lib/                  # utilities, clients
+  server/               # server-only modules
+```
+
+## Conventions
+
+- Server Components by default; `'use client'` only when needed
+- Data fetching in Server Components or Route Handlers — not useEffect for initial load
+- Colocate route-specific components under `app/`
+- Use `loading.tsx`, `error.tsx`, `not-found.tsx` per route segment
+- Env: `process.env` server-side only; `NEXT_PUBLIC_` for client
+
+## Testing
+
+```bash
+npm test
+npm run lint
+npx tsc --noEmit
+```

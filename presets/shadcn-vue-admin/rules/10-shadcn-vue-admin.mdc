@@ -1,0 +1,52 @@
+---
+description: shadcn-vue-admin template patterns (Vue 3, shadcn-vue, Tailwind)
+globs: "src/**/*.{vue,ts}"
+alwaysApply: false
+---
+
+# shadcn-vue-admin (preset)
+
+Brownfield on [Whbbit1999/shadcn-vue-admin](https://github.com/Whbbit1999/shadcn-vue-admin).
+
+## Do not
+
+- Use Element Plus (`ElTable`, `ElForm`) — this template is **shadcn-vue + Tailwind**
+- Use `laravel-vue` / Inertia patterns from other presets
+- Replace shadcn design system with unrelated UI unless spec requires
+
+## Coexist with template AI docs
+
+Upstream repo may include:
+
+- `AGENTS.md` — template commands (`pnpm build`, `pnpm lint:fix`)
+- `.agents/skills/shadcn-vue-admin/` — repo implementation skill
+
+**Vibe** adds `docs/vibe/` pipeline (spec → tasks → code). Follow **both**: Vibe gates for features, template skill for file layout.
+
+## Structure
+
+| Concern | Path |
+|---------|------|
+| Pages | `src/pages/{module}/` |
+| Layouts | `src/layouts/` |
+| UI primitives | `src/components/ui/` |
+| App components | `src/components/` |
+| Router | `src/router/` |
+| Stores | `src/stores/` |
+| Composables | `src/composables/` |
+| Services / API | `src/services/` |
+
+## New module checklist
+
+- [ ] Page under `src/pages/` + route in `src/router/`
+- [ ] Sidebar/nav entry (match `app-sidebar` data pattern)
+- [ ] shadcn-vue components from `src/components/ui/`
+- [ ] TanStack Table for lists if project uses data-table pattern (see `billing/`, `users/`)
+- [ ] Forms: TanStack Form + Zod validators (mirror existing pages)
+- [ ] i18n keys if neighbors use `src/plugins/i18n/`
+- [ ] `pnpm build` after non-trivial changes (template AGENTS.md)
+
+## UI
+
+- `frontend-design` (Vibe core): refine **within** shadcn/Tailwind — accessibility, layout
+- Run `pnpm lint:fix` per template convention

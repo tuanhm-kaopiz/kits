@@ -1,0 +1,31 @@
+name: Vibe Validate
+
+on:
+  pull_request:
+    paths:
+      - 'docs/vibe/**'
+      - 'src/**'
+      - 'app/**'
+      - 'lib/**'
+      - 'scripts/vibe.py'
+  push:
+    branches: [main, master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Validate Vibe pipeline artifacts
+        run: python3 scripts/vibe.py validate --strict
+
+      - name: Run Vibe CLI tests
+        run: pytest tests/ -q

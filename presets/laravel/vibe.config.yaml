@@ -1,0 +1,24 @@
+# Preset: laravel
+
+artifacts_dir: docs/vibe
+language: vi
+preset: laravel
+
+commands:
+  test: php artisan test
+  lint: ./vendor/bin/pint --test
+  typecheck: php artisan about
+
+stack:
+  frontend: null
+  backend: Laravel
+  database: PostgreSQL
+
+gate_mode: strict
+quick_change_loc_threshold: 10
+
+context_files:
+  - README.md
+
+skills:
+  - laravel-api

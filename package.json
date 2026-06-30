@@ -1,0 +1,67 @@
+{
+  "name": "@hamanhtuan/vibe-devkit",
+  "version": "0.2.4",
+  "description": "Spec-first AI devkit with gates for Cursor, Claude, and Codex — Idea → Clarify → Spec → Architecture → Tasks → Code → Review",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "vibe": "bin/vibe",
+    "vibe-devkit": "bin/vibe"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "presets",
+    "templates",
+    "workflow",
+    "constitution",
+    ".cursor",
+    ".claude",
+    ".vibe",
+    "AGENTS.md",
+    "vibe.config.yaml",
+    "install.sh",
+    "scripts/run-tests.sh",
+    "README.md",
+    "docs",
+    "tests",
+    "requirements-dev.txt",
+    "core-external-skills.lock.yaml",
+    "SOURCES.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    ".github"
+  ],
+  "keywords": [
+    "cursor",
+    "claude",
+    "codex",
+    "ai",
+    "devkit",
+    "spec-driven",
+    "vibe-coding",
+    "agents-md",
+    "cursor-rules",
+    "cursor-skills"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "scripts": {
+    "prepublishOnly": "npm run pack:check",
+    "pack:check": "npm pack --dry-run",
+    "test": "bash scripts/run-tests.sh",
+    "pack": "npm pack",
+    "publish:npm": "bash scripts/publish.sh",
+    "vendor:skills": "bash scripts/vendor-external-skills.sh",
+    "vendor:core-skills": "bash scripts/vendor-core-skills.sh"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

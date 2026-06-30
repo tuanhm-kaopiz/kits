@@ -1,0 +1,4 @@
+repo=https://github.com/sickn33/antigravity-awesome-skills
+path=skills/docker-expert
+vendored=2026-06-24T07:50:10Z
+update: ./scripts/vendor-external-skills.sh

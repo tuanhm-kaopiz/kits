@@ -1,0 +1,44 @@
+---
+description: Vue Element Plus Admin template patterns (brownfield SPA)
+globs: "src/**/*.{vue,ts,tsx}"
+alwaysApply: false
+---
+
+# Vue Element Plus Admin (preset)
+
+Brownfield admin on [vue-element-plus-admin](https://github.com/kailong321200875/vue-element-plus-admin).
+
+## Do not
+
+- Introduce Tailwind/Inertia/Laravel patterns from other presets
+- Replace Element Plus with custom design system unless spec requires it
+- Add pages without router + permission/menu integration
+
+## Structure (typical)
+
+| Concern | Path |
+|---------|------|
+| Pages | `src/views/{module}/` |
+| Routes | `src/router/modules/` or dynamic routes |
+| API client | `src/api/{module}/` |
+| Mock (dev) | `mock/{module}/` |
+| Types | `types/` or colocated `types.ts` |
+| Store | `src/store/modules/` (Pinia) |
+
+## New feature module checklist
+
+- [ ] Route registered (static module or backend-driven menu)
+- [ ] Permission meta if RBAC enabled
+- [ ] API + types; mock handler if project still uses `mock/`
+- [ ] List page: `ElTable` + search + pagination pattern from existing views
+- [ ] Form: `ElForm` + validation rules consistent with neighbors
+- [ ] i18n keys if project uses `src/locales/`
+
+## UI
+
+- Reuse layout (`Layout`), tags-view, breadcrumbs from template
+- Core skill `frontend-design`: adapt **within** Element Plus — no full redesign
+
+## Vibe pipeline
+
+Artifacts in `docs/vibe/NNN-{slug}/` — template shell is out of scope unless feature says so.

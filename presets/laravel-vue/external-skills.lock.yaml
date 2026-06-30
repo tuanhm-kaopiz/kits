@@ -1,0 +1,19 @@
+# External skills vendored into laravel-vue preset
+# Regenerate: ./scripts/vendor-external-skills.sh
+
+skills:
+  - name: laravel-specialist
+    repo: https://github.com/jeffallan/claude-skills
+    path: skills/laravel-specialist
+    source: jeffallan/claude-skills
+
+  - name: vue
+    repo: https://github.com/onmax/nuxt-skills
+    path: skills/vue
+    source: onmax/nuxt-skills
+    note: Vue skill from nuxt-skills repo (Vue 3 patterns)
+
+  - name: docker-expert
+    repo: https://github.com/sickn33/antigravity-awesome-skills
+    path: skills/docker-expert
+    source: sickn33/antigravity-awesome-skills

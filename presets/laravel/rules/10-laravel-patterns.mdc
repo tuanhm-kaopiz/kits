@@ -1,0 +1,33 @@
+---
+description: Laravel conventions — controllers, services, form requests, Eloquent patterns
+globs: "app/**/*.php"
+alwaysApply: false
+---
+
+# Laravel Patterns (preset: laravel)
+
+## Structure
+
+```
+app/
+  Http/Controllers/     # thin controllers
+  Http/Requests/        # validation
+  Services/             # business logic
+  Models/               # Eloquent
+  Policies/             # authorization
+```
+
+## Conventions
+
+- Controller: validate → authorize → delegate to Service → return Resource/JSON
+- Use Form Requests for validation, never inline in controller
+- Eloquent: eager load relationships; avoid N+1
+- API: Laravel API Resources for response shape
+- Migrations for all schema changes; never raw ALTER in production code
+
+## Testing
+
+```bash
+php artisan test
+./vendor/bin/pint
+```

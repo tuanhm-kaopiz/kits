@@ -1,0 +1,31 @@
+---
+description: Docker workflow for Laravel projects — compose, exec, never run artisan on wrong env
+globs: "{docker-compose.yml,docker-compose.yaml,Dockerfile*,docker/**}"
+alwaysApply: false
+---
+
+# Docker (laravel-vue preset)
+
+## Rules
+
+- `php artisan`, `composer`, `pint`, `phpunit` → **trong container PHP** (`app` hoặc tên service của bạn)
+- `npm`, `vite` → host hoặc container `node` (tùy setup)
+- Không hardcode secrets — dùng `.env` + `docker-compose` env
+- Sau đổi migration: `docker compose exec app php artisan migrate`
+
+## Kiểm tra service names
+
+```bash
+docker compose ps
+```
+
+Cập nhật `vibe.config.yaml` → `docker.php_service` / `docker.node_service` nếu khác `app`/`node`.
+
+## Common commands
+
+```bash
+docker compose up -d
+docker compose exec app php artisan test
+docker compose exec app ./vendor/bin/pint --test
+npm run build   # hoặc qua container node
+```

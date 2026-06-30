@@ -1,0 +1,80 @@
+# Vibe DevKit Preset Registry
+# Team có thể fork file này hoặc trỏ registry_url về repo riêng.
+
+version: 1
+
+# Remote registry (optional) — install.sh có thể fetch thêm presets từ đây
+registry_url: null
+# registry_url: https://raw.githubusercontent.com/your-org/vibe-presets/main/registry.yaml
+
+presets:
+  flutter-supabase:
+    description: Flutter mobile app + Supabase backend
+    skills: [flutter-mvvm]
+    rules: [10-flutter-patterns]
+    stacks: [flutter, supabase, dart]
+    kind: greenfield
+
+  laravel:
+    description: Laravel API / backend
+    skills: [laravel-api]
+    rules: [10-laravel-patterns]
+    stacks: [laravel, php]
+    kind: greenfield
+
+  laravel-vue:
+    description: Laravel + Vue 3 + Tailwind + Docker monolith
+    skills:
+      - laravel-fullstack
+      - vue-inertia
+      - frontend-design
+      - laravel-specialist
+      - vue
+      - docker-expert
+    rules: [10-laravel-backend, 11-vue-tailwind, 12-docker]
+    stacks: [laravel, vue3, tailwind, vite, docker]
+    external_skills_lock: presets/laravel-vue/external-skills.lock.yaml
+    kind: greenfield
+
+  nextjs:
+    description: Next.js App Router fullstack
+    skills: [nextjs-app-router]
+    rules: [10-nextjs-patterns]
+    stacks: [nextjs, react, typescript]
+    kind: greenfield
+
+  vue-element-plus-admin:
+    description: Brownfield Vue 3 + Element Plus + Vite admin (vue-element-plus-admin template)
+    skills: [vue-element-plus-admin]
+    rules: [10-vue-element-plus-admin]
+    stacks: [vue3, element-plus, vite, typescript]
+    kind: brownfield
+    upstream: https://github.com/kailong321200875/vue-element-plus-admin
+
+  fastapi:
+    description: Brownfield FastAPI Python API
+    skills: [fastapi-api]
+    rules: [10-fastapi-patterns]
+    stacks: [fastapi, python, sqlalchemy]
+    kind: brownfield
+
+  shadcn-vue-admin:
+    description: Brownfield Vue 3 + shadcn-vue + Tailwind admin (Whbbit1999 template)
+    skills: [shadcn-vue-admin-vibe]
+    rules: [10-shadcn-vue-admin]
+    stacks: [vue3, shadcn-vue, tailwind, vite, typescript]
+    kind: brownfield
+    upstream: https://github.com/Whbbit1999/shadcn-vue-admin
+
+# Team custom presets — thêm entry rồi tạo folder presets/<name>/
+# hoặc symlink presets/team-myapp → ../other-repo/presets/myapp
+
+team_presets: []
+  # - name: company-laravel
+  #   path: presets/company-laravel
+  #   description: Company Laravel standards
+
+install_defaults:
+  gate_mode: strict
+  language: vi
+  artifacts_dir: docs/vibe

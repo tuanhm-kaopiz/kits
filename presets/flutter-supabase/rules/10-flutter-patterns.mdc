@@ -1,0 +1,29 @@
+---
+description: Flutter MVVM patterns — feature-first structure, ViewModel, repository layer
+globs: "lib/**/*.dart"
+alwaysApply: false
+---
+
+# Flutter Patterns (preset: flutter-supabase)
+
+## Structure
+
+```
+lib/features/{feature}/
+  data/        # repositories, DTOs, API clients
+  domain/      # entities, use cases (if needed)
+  presentation/ # screens, widgets, viewmodels
+```
+
+## Conventions
+
+- ViewModel: state + commands + error mapping
+- Repository: single source of truth for data
+- UI states: loading, empty, error, offline
+- Use existing `lib/shared/` only when truly cross-feature
+
+## Supabase
+
+- Prefer RLS policies over client-side-only auth checks
+- Use typed models; map snake_case DB → camelCase Dart
+- Edge Functions for server-side logic, not business rules in UI

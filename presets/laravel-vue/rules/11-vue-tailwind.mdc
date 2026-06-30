@@ -1,0 +1,41 @@
+---
+description: Vue 3 + Tailwind + Vite in Laravel — pages, components, composables
+globs: "{resources/js,resources/css}/**/*.{vue,js,ts,css}"
+alwaysApply: false
+---
+
+# Vue 3 + Tailwind (laravel-vue preset)
+
+## Structure (typical Inertia or SPA-in-Laravel)
+
+```
+resources/js/
+  Pages/           # route-level pages (Inertia)
+  Components/      # reusable UI
+  Layouts/         # app layouts
+  composables/     # shared logic
+  app.js           # entry
+resources/css/
+  app.css          # Tailwind directives
+```
+
+## Conventions
+
+- Composition API + `<script setup>`
+- Tailwind utility-first; extract component khi lặp 3+ lần
+- Props typed (TypeScript nếu project dùng TS)
+- API calls qua Inertia router hoặc axios/fetch — không logic nặng trong template
+- Loading/error states cho mọi async UI
+
+## Build
+
+```bash
+npm run dev      # local Vite
+npm run build    # production assets
+```
+
+Trong Docker (nếu có service node):
+
+```bash
+docker compose exec node npm run build
+```

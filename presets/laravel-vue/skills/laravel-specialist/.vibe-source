@@ -1,0 +1,4 @@
+repo=https://github.com/jeffallan/claude-skills
+path=skills/laravel-specialist
+vendored=2026-06-24T07:49:59Z
+update: ./scripts/vendor-external-skills.sh

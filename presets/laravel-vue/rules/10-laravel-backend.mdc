@@ -1,0 +1,36 @@
+---
+description: Laravel backend — controllers, services, form requests, policies, migrations
+globs: "{app,routes,database}/**/*.{php}"
+alwaysApply: false
+---
+
+# Laravel Backend (laravel-vue preset)
+
+## Structure
+
+```
+app/Http/Controllers/   # thin — delegate to Service
+app/Http/Requests/      # validation
+app/Services/           # business logic
+app/Models/             # Eloquent
+app/Policies/           # authorization
+routes/web.php          # Inertia/web routes
+routes/api.php          # API if needed
+```
+
+## Conventions
+
+- Form Request cho mọi input validation
+- Policy cho authorization
+- Service layer cho logic phức tạp
+- Migration cho mọi schema change
+- Eager load — tránh N+1
+
+## Docker
+
+Chạy artisan trong container PHP:
+
+```bash
+docker compose exec app php artisan test
+docker compose exec app ./vendor/bin/pint
+```

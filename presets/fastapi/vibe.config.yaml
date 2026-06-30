@@ -1,0 +1,29 @@
+# Preset: fastapi (brownfield API / fullstack backend)
+# For existing FastAPI codebases — adjust paths/commands to your repo.
+
+artifacts_dir: docs/vibe
+language: vi
+preset: fastapi
+
+gate_mode: normal
+quick_change_loc_threshold: 10
+
+commands:
+  test: pytest
+  lint: ruff check .
+  typecheck: mypy app --ignore-missing-imports
+
+stack:
+  backend: FastAPI
+  language: Python 3.11+
+  orm: sqlalchemy
+  migrations: alembic
+
+context_files:
+  - README.md
+  - pyproject.toml
+  - app/main.py
+  - app/core/config.py
+
+skills:
+  - fastapi-api

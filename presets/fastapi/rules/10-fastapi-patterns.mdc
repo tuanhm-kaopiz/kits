@@ -1,0 +1,42 @@
+---
+description: FastAPI project patterns for API implementation phase
+globs: "app/**/*.py"
+alwaysApply: false
+---
+
+# FastAPI Patterns (preset)
+
+## Layout (adapt to your repo)
+
+```
+app/
+  main.py
+  api/routers/     # or api/v1/endpoints/
+  schemas/
+  models/
+  services/        # business logic
+  core/            # config, deps, security
+  db/
+tests/
+```
+
+## Conventions
+
+- Routers thin — logic in `services/`
+- Pydantic schemas for request/response — no ORM models in API responses
+- Dependencies: `Depends(get_db)`, `Depends(get_current_user)`
+- HTTP status codes match semantics (404, 422, 409)
+- New endpoints need tests under `tests/`
+
+## Migrations
+
+- Schema changes → Alembic revision; never manual prod DDL in code phase
+
+## Security
+
+- Auth on router or dependency — document in `architecture.md`
+- No secrets in repo; settings via env / `core/config`
+
+## Vibe
+
+Feature scope in `docs/vibe/NNN-slug/` — do not refactor unrelated modules.

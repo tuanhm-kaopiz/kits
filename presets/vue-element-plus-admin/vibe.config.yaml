@@ -1,0 +1,32 @@
+# Preset: vue-element-plus-admin (brownfield SPA admin)
+# Base: https://github.com/kailong321200875/vue-element-plus-admin
+# Install: npx @hamanhtuan/vibe-devkit install --preset vue-element-plus-admin .
+
+artifacts_dir: docs/vibe
+language: vi
+preset: vue-element-plus-admin
+
+# Brownfield: cloned template — relax gates until team adopts strict
+gate_mode: normal
+quick_change_loc_threshold: 10
+
+commands:
+  test: pnpm run test --if-present
+  lint: pnpm run lint
+  typecheck: pnpm run ts:check
+
+stack:
+  frontend: Vue 3 + TypeScript + Element Plus + Vite
+  ui: Element Plus
+  api: mock-or-rest   # clarify in spec: mock/ vs real backend
+  bundler: Vite
+
+context_files:
+  - README.md
+  - package.json
+  - vite.config.ts
+  - src/router/index.ts
+  - src/permission.ts
+
+skills:
+  - vue-element-plus-admin

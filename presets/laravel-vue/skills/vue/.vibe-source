@@ -1,0 +1,4 @@
+repo=https://github.com/onmax/nuxt-skills
+path=skills/vue
+vendored=2026-06-24T07:50:05Z
+update: ./scripts/vendor-external-skills.sh

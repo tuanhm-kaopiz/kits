@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# vibe CLI — npx @hamanhtuan/vibe-devkit / npm i -g @hamanhtuan/vibe-devkit
+set -euo pipefail
+
+SCRIPT="${BASH_SOURCE[0]}"
+while [[ -L "$SCRIPT" ]]; do
+  SCRIPT_DIR="$(cd "$(dirname "$SCRIPT")" && pwd)"
+  SCRIPT="$(readlink "$SCRIPT")"
+  [[ "$SCRIPT" != /* ]] && SCRIPT="$SCRIPT_DIR/$SCRIPT"
+done
+PKG_ROOT="$(cd "$(dirname "$SCRIPT")/.." && pwd)"
+VIBE_PY="$PKG_ROOT/scripts/vibe.py"
+INSTALL_SH="$PKG_ROOT/install.sh"
+
+usage() {
+  cat <<EOF
+vibe-devkit — Spec-first AI workflow with gates
+
+Usage:
+  vibe <command> [options]
+
+Commands:
+  install|init [dir]         Install devkit into project
+  new <slug>                 Create feature folder + set active
+  set-active <feature>       Set active feature in vibe.config.yaml
+  validate [feature]         Validate pipeline artifacts
+  trace <AC-id>              Trace AC to tasks and review
+  list-presets               List stack presets
+  list-features              List docs/vibe/ features
+  gate-check <prompt>        Gate check (hook internal)
+
+Global options (validate, list-features, gate-check):
+  -p, --project <dir>        Project root (default: cwd)
+
+Install options:
+  vibe install --preset flutter-supabase ./my-app
+  vibe install --global
+  vibe install --project-only ./my-app
+
+Examples:
+  npx @hamanhtuan/vibe-devkit install --preset nextjs .
+  npx @hamanhtuan/vibe-devkit validate --strict
+  npx @hamanhtuan/vibe-devkit list-presets
+EOF
+}
+
+# Parse global --project for python subcommands
+PROJECT_ARGS=()
+CMD_ARGS=()
+passthrough=true
+cmd="${1:-}"
+
+if [[ "$cmd" == "install" || "$cmd" == "init" ]]; then
+  passthrough=false
+fi
+
+if $passthrough; then
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      -p|--project)
+        PROJECT_ARGS=(--project "$2")
+        shift 2
+        ;;
+      *)
+        CMD_ARGS+=("$1")
+        shift
+        ;;
+    esac
+  done
+  cmd="${CMD_ARGS[0]:-}"
+  if [[ ${#CMD_ARGS[@]} -gt 0 ]]; then
+    set -- "${CMD_ARGS[@]}"
+    shift || true
+  else
+    set --
+  fi
+else
+  shift || true
+fi
+
+case "$cmd" in
+  install|init)
+    exec bash "$INSTALL_SH" "$@"
+    ;;
+  validate)
+    exec python3 "$VIBE_PY" "${PROJECT_ARGS[@]}" validate "$@"
+    ;;
+  new)
+    exec python3 "$VIBE_PY" "${PROJECT_ARGS[@]}" new "$@"
+    ;;
+  set-active)
+    exec python3 "$VIBE_PY" "${PROJECT_ARGS[@]}" set-active "$@"
+    ;;
+  trace)
+    exec python3 "$VIBE_PY" "${PROJECT_ARGS[@]}" trace "$@"
+    ;;
+  list-presets)
+    exec python3 "$VIBE_PY" list-presets
+    ;;
+  list-features)
+    exec python3 "$VIBE_PY" "${PROJECT_ARGS[@]}" list-features "$@"
+    ;;
+  gate-check)
+    exec python3 "$VIBE_PY" "${PROJECT_ARGS[@]}" gate-check "$@"
+    ;;
+  help|--help|-h|"")
+    usage
+    exit 0
+    ;;
+  *)
+    echo "Unknown command: $cmd"
+    usage
+    exit 1
+    ;;
+esac
